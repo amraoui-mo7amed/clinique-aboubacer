@@ -17,7 +17,6 @@ import {
   X,
   CheckCircle2,
 } from 'lucide-react';
-import Scene3D from './components/Scene3D';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -210,16 +209,51 @@ export default function App() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 h-[420px] sm:h-[520px] lg:h-[580px] relative">
-            <Scene3D scrollProgress={scrollProgress} />
-            <div className="pointer-events-none absolute bottom-4 left-4 rounded-2xl bg-[#0D131D]/80 backdrop-blur-md border border-white/10 px-4 py-3 text-xs">
-              <span className="text-slate-400 block uppercase tracking-widest text-[10px]">
-                Plateau Technique
-              </span>
-              <span className="text-white font-medium">
-                Angiographie · Biométrie · Champ Visuel
-              </span>
-            </div>
+          <div className="lg:col-span-6 relative optic-hero">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.9, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-[2.25rem] border border-[#38BDF8]/25 bg-[#0B1018]/90 p-8 sm:p-10 relative overflow-hidden"
+            >
+              <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full border border-[#38BDF8]/15 pointer-events-none" />
+              <div className="absolute -top-10 -right-10 w-52 h-52 rounded-full border border-[#38BDF8]/20 pointer-events-none" />
+
+              <div className="flex items-center justify-between mb-8">
+                <div>
+                  <span className="text-[11px] uppercase tracking-[0.22em] text-[#38BDF8]">
+                    Direction Médicale
+                  </span>
+                  <div className="font-display text-3xl text-white mt-1">
+                    Dr. Amel Sekfali
+                  </div>
+                </div>
+                <div className="w-12 h-12 rounded-full border border-[#38BDF8]/40 bg-[#38BDF8]/10 flex items-center justify-center text-[#38BDF8]">
+                  <ScanEye className="w-6 h-6" />
+                </div>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-3">
+                {[
+                  'Champ Visuel Automatisé',
+                  'Angiographie Rétinienne',
+                  'Échographie Oculaire',
+                  'Biométrie & Implant',
+                ].map((exam) => (
+                  <div
+                    key={exam}
+                    className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-sm text-slate-200"
+                  >
+                    {exam}
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+                <span>Samedi – Jeudi · 08:00 – 17:00</span>
+                <span className="text-[#38BDF8] font-medium">Birkhadem, Alger</span>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
