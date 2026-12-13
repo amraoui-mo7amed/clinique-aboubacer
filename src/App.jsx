@@ -175,15 +175,22 @@ export default function App() {
 
           {/* Right Column Stacked Bento Cells */}
           <div className="lg:col-span-4 grid gap-5">
-            <div className="bento-cell rounded-[2rem] border border-[#38BDF8]/30 bg-[#0D1624] p-7 flex flex-col justify-between">
-              <div className="flex items-center justify-between">
-                <span className="text-xs uppercase tracking-[0.2em] text-[#38BDF8]">Horaires</span>
+            <div className="bento-cell rounded-[2rem] border border-white/10 bg-[#0B1018] overflow-hidden relative min-h-[210px]">
+              <img
+                src="/dr-sekfali.jpg"
+                alt="Dr. Amel Sekfali — Clinique d'Ophtalmologie Aboubacer"
+                className="w-full h-52 object-cover opacity-85"
+              />
+              <div className="p-5 flex items-center justify-between border-t border-white/10">
+                <div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-[#38BDF8]">
+                    Samedi – Jeudi
+                  </div>
+                  <div className="text-sm font-semibold text-white mt-0.5">
+                    08:00–17:00 (Pause 13:00–14:00)
+                  </div>
+                </div>
                 <Clock className="w-4 h-4 text-[#38BDF8]" />
-              </div>
-              <div className="mt-5">
-                <div className="font-display text-3xl text-white">Samedi – Jeudi</div>
-                <div className="text-slate-300 mt-1">08:00 — 17:00</div>
-                <div className="text-xs text-slate-500 mt-1">Pause méridienne : 13:00 – 14:00</div>
               </div>
             </div>
 
